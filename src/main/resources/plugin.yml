@@ -1,0 +1,6 @@
+name: DoubleHands
+main: com.doublehands.DoubleHandsPlugin
+version: "1.0.0"
+api: "1.0.0"
+description: "Java-style offhand functionality for Bedrock Edition"
+author: "DoubleHands Team"

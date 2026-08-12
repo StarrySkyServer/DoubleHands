@@ -1,0 +1,10 @@
+com\doublehands\data\PlayerDataManager.class
+com\doublehands\command\SwapCommand.class
+com\doublehands\manager\CooldownManager.class
+com\doublehands\DoubleHandsPlugin.class
+com\doublehands\manager\OffhandManager.class
+com\doublehands\listener\PlayerQuitListener.class
+com\doublehands\command\DoubleHandsCommand$1.class
+com\doublehands\data\PlayerDataManager$PlayerData.class
+com\doublehands\listener\OffhandSwapListener.class
+com\doublehands\command\DoubleHandsCommand.class
