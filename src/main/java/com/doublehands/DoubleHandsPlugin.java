@@ -2,7 +2,9 @@ package com.doublehands;
 
 import cn.nukkit.plugin.PluginBase;
 import com.doublehands.command.DoubleHandsCommand;
+import com.doublehands.command.ReloadCommand;
 import com.doublehands.command.SwapCommand;
+import com.doublehands.config.PluginConfig;
 import com.doublehands.data.PlayerDataManager;
 import com.doublehands.listener.OffhandSwapListener;
 import com.doublehands.listener.PlayerQuitListener;
@@ -11,6 +13,7 @@ import com.doublehands.manager.CooldownManager;
 public class DoubleHandsPlugin extends PluginBase {
 
     private static DoubleHandsPlugin instance;
+    private PluginConfig pluginConfig;
     private PlayerDataManager playerDataManager;
     private CooldownManager cooldownManager;
 
@@ -21,6 +24,10 @@ public class DoubleHandsPlugin extends PluginBase {
 
     @Override
     public void onEnable() {
+        // Initialize config
+        this.pluginConfig = new PluginConfig(this);
+        this.pluginConfig.load();
+
         // Initialize managers
         this.playerDataManager = new PlayerDataManager(this);
         this.cooldownManager = new CooldownManager();
@@ -31,6 +38,7 @@ public class DoubleHandsPlugin extends PluginBase {
         // Register commands
         getServer().getCommandMap().register(this.getName(), new DoubleHandsCommand(this));
         getServer().getCommandMap().register(this.getName(), new SwapCommand(this));
+        getServer().getCommandMap().register(this.getName(), new ReloadCommand(this));
 
         // Register event listeners
         getServer().getPluginManager().registerEvents(new OffhandSwapListener(this), this);
@@ -50,6 +58,10 @@ public class DoubleHandsPlugin extends PluginBase {
 
     public static DoubleHandsPlugin getInstance() {
         return instance;
+    }
+
+    public PluginConfig getPluginConfig() {
+        return pluginConfig;
     }
 
     public PlayerDataManager getPlayerDataManager() {

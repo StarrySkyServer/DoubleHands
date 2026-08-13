@@ -48,6 +48,20 @@ public class SwapCommand extends Command {
             return;
         }
 
+        // Check if main hand item is blacklisted
+        if (!mainHand.isNull() && mainHand.getId() != 0) {
+            if (plugin.getPluginConfig().isBlacklisted(mainHand.getId())) {
+                return;
+            }
+        }
+
+        // Check if offhand item is blacklisted
+        if (!offHand.isNull() && offHand.getId() != 0) {
+            if (plugin.getPluginConfig().isBlacklisted(offHand.getId())) {
+                return;
+            }
+        }
+
         // Swap items (no sound)
         player.getInventory().setItemInHand(offHand);
         player.getOffhandInventory().setItem(0, mainHand);

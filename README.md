@@ -8,14 +8,14 @@ DoubleHands 是一个运行在 **Nukkit-MOT**（Minecraft 基岩版服务端）�
 
 1. 确保服务端为 Nukkit-MOT。
 2. 将 `DoubleHands-1.0.0.jar` 放入服务端 `plugins/` 目录。
-3. 启动服务端，插件会在 `plugins/DoubleHands/` 下自动生成 `players.yml`。
+3. 启动服务端，插件会在 `plugins/DoubleHands/` 下自动生成 `config.yml` 和 `players.yml`。
 
 ## 玩家使用
 
 在游戏内执行指令 `/doublehands`，会弹出图形化设置面板：
 
 - **启用副手功能（总开关）**：开启后才能使用副手交换功能。
-- **双击潜行键时触发**：开启后双击蹲下即可交换主副手物品。
+- **双击潜行键时触发**：勾选后双击蹲下即可交换主副手物品。
 
 ### 指令一览
 
@@ -23,6 +23,7 @@ DoubleHands 是一个运行在 **Nukkit-MOT**（Minecraft 基岩版服务端）�
 | --- | --- | --- |
 | `/doublehands` | 所有玩家 | 打开设置面板，切换副手功能 |
 | `/swap` | 所有玩家 | 直接交换主副手物品（需开启总开关） |
+| `/rehand` | OP | 重载配置文件 |
 
 ### 使用方法
 
@@ -36,12 +37,31 @@ DoubleHands 是一个运行在 **Nukkit-MOT**（Minecraft 基岩版服务端）�
 
 ### 功能说明
 
-- 所有物品都可以放入副手。
+- 所有物品都可以放入副手（黑名单物品除外）。
 - 交换操作无声音。
 - 玩家设置按 UUID 保存，重进服务器无需重新设置。
 - 总开关关闭时，所有交换功能（包括指令）都无法使用。
 
 ## 配置文件
+
+### config.yml
+
+~\plugins\DoubleHands\config.yml
+
+```yaml
+# 禁止交换的物品列表（物品数字ID）
+# 物品在此列表中的物品无法被交换
+# 弓: 261, 弩: 575, 三叉戟: 546, 望远镜: 773
+blacklist:
+- "261"
+- "575"
+- "546"
+- "773"
+```
+
+**修改配置后，执行 `/rehand` 指令即可生效（需要 OP 权限）。**
+
+### players.yml
 
 ~\plugins\DoubleHands\players.yml
 
@@ -56,3 +76,5 @@ DoubleHands 是一个运行在 **Nukkit-MOT**（Minecraft 基岩版服务端）�
 - 此插件仅提供物品交换功能，不提供副手物品使用功能。
 - 副手物品的显示和使用遵循原版基岩版的行为。
 - 插件不需要开启任何实验性功能。
+- 默认禁止交换的物品：弓、弩、三叉戟、望远镜。
+- 可通过修改 `config.yml` 自定义禁止交换的物品列表。

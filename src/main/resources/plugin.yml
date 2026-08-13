@@ -2,5 +2,25 @@ name: DoubleHands
 main: com.doublehands.DoubleHandsPlugin
 version: "1.0.0"
 api: "1.0.0"
-description: "Java-style offhand functionality for Bedrock Edition"
+description: "Java-style offhand item swap for Bedrock Edition"
 author: "DoubleHands Team"
+commands:
+  doublehands:
+    description: "打开 DoubleHands 设置表单"
+    usage: "/doublehands"
+    permission: "doublehands.use"
+  swap:
+    description: "交换主副手物品"
+    usage: "/swap"
+    permission: "doublehands.use"
+  rehand:
+    description: "重载 DoubleHands 配置文件"
+    usage: "/rehand"
+    permission: "doublehands.admin"
+permissions:
+  doublehands.use:
+    description: "允许使用 /doublehands 和 /swap 指令"
+    default: true
+  doublehands.admin:
+    description: "允许使用 /rehand 指令重载配置"
+    default: op
