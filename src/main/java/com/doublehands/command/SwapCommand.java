@@ -18,7 +18,10 @@ public class SwapCommand extends Command {
 
     @Override
     public boolean execute(CommandSender sender, String label, String[] args) {
+        plugin.getLogger().debug("SwapCommand executed by " + sender.getName());
+
         if (!(sender instanceof Player player)) {
+            sender.sendMessage("§c此命令只能由玩家使用。");
             return true;
         }
 
@@ -26,7 +29,10 @@ public class SwapCommand extends Command {
             // 检查总开关
             String uuid = player.getUniqueId().toString();
             PlayerData data = plugin.getPlayerDataManager().get(uuid);
+            plugin.getLogger().debug("Player " + player.getName() + " swapEnabled=" + data.swapEnabled);
+
             if (!data.swapEnabled) {
+                player.sendMessage("§c请先使用 /doublehands 开启副手功能。");
                 return true;
             }
 
@@ -51,6 +57,7 @@ public class SwapCommand extends Command {
         // Check if main hand item is blacklisted
         if (!mainHand.isNull() && mainHand.getId() != 0) {
             if (plugin.getPluginConfig().isBlacklisted(mainHand.getId())) {
+                player.sendMessage("§c此物品禁止交换。");
                 return;
             }
         }
@@ -58,6 +65,7 @@ public class SwapCommand extends Command {
         // Check if offhand item is blacklisted
         if (!offHand.isNull() && offHand.getId() != 0) {
             if (plugin.getPluginConfig().isBlacklisted(offHand.getId())) {
+                player.sendMessage("§c此物品禁止交换。");
                 return;
             }
         }

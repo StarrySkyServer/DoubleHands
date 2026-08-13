@@ -15,12 +15,12 @@ public class PluginConfig {
     private List<Integer> blacklist;
 
     // 默认黑名单（数字ID）
-    // 弓: 261, 弩: 575, 三叉戟: 546, 望远镜: 773
+    // 弓: 261, 弩: 471, 三叉戟: 455, 望远镜: 772
     private static final List<Integer> DEFAULT_BLACKLIST = Arrays.asList(
             261,  // minecraft:bow
-            575,  // minecraft:crossbow
-            546,  // minecraft:trident
-            773   // minecraft:spyglass
+            471,  // minecraft:crossbow
+            455,  // minecraft:trident
+            772   // minecraft:spyglass
     );
 
     public PluginConfig(Plugin plugin) {

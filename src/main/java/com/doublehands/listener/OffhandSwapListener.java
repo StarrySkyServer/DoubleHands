@@ -36,6 +36,8 @@ public class OffhandSwapListener implements Listener {
         String uuid = player.getUniqueId().toString();
         PlayerData data = plugin.getPlayerDataManager().get(uuid);
 
+        plugin.getLogger().debug("Player " + player.getName() + " sneaked. swapEnabled=" + data.swapEnabled + ", doubleSneakTrigger=" + data.doubleSneakTrigger);
+
         // Check if swap is enabled and double sneak trigger is enabled
         if (!data.swapEnabled || !data.doubleSneakTrigger) {
             return;
@@ -45,6 +47,7 @@ public class OffhandSwapListener implements Listener {
 
         // Check swap cooldown
         if (!cooldownManager.canSwap(playerId)) {
+            plugin.getLogger().debug("Player " + player.getName() + " on cooldown");
             return;
         }
 
@@ -54,11 +57,13 @@ public class OffhandSwapListener implements Listener {
         Long lastSneak = sneakTimes.get(playerId);
         if (lastSneak != null && now - lastSneak < DOUBLE_SNEAK_WINDOW_MS) {
             // Double sneak detected! Perform swap
+            plugin.getLogger().debug("Double sneak detected for " + player.getName() + ", performing swap");
             performSwap(player);
             cooldownManager.setSwapCooldown(playerId);
             sneakTimes.remove(playerId);
         } else {
             // First sneak, record time
+            plugin.getLogger().debug("First sneak for " + player.getName() + ", recording time");
             sneakTimes.put(playerId, now);
         }
     }
@@ -70,12 +75,14 @@ public class OffhandSwapListener implements Listener {
         // Check if both items are null/air
         if ((mainHand.isNull() || mainHand.getId() == 0) &&
             (offHand.isNull() || offHand.getId() == 0)) {
+            plugin.getLogger().debug("Both hands empty, skipping swap");
             return;
         }
 
         // Check if main hand item is blacklisted
         if (!mainHand.isNull() && mainHand.getId() != 0) {
             if (plugin.getPluginConfig().isBlacklisted(mainHand.getId())) {
+                plugin.getLogger().debug("Main hand item " + mainHand.getId() + " is blacklisted");
                 return;
             }
         }
@@ -83,11 +90,13 @@ public class OffhandSwapListener implements Listener {
         // Check if offhand item is blacklisted
         if (!offHand.isNull() && offHand.getId() != 0) {
             if (plugin.getPluginConfig().isBlacklisted(offHand.getId())) {
+                plugin.getLogger().debug("Offhand item " + offHand.getId() + " is blacklisted");
                 return;
             }
         }
 
         // Swap items (no sound)
+        plugin.getLogger().debug("Swapping items: main=" + mainHand.getId() + ", off=" + offHand.getId());
         player.getInventory().setItemInHand(offHand);
         player.getOffhandInventory().setItem(0, mainHand);
     }

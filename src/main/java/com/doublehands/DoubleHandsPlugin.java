@@ -20,13 +20,17 @@ public class DoubleHandsPlugin extends PluginBase {
     @Override
     public void onLoad() {
         instance = this;
+        getLogger().info("DoubleHands onLoad...");
     }
 
     @Override
     public void onEnable() {
+        getLogger().info("DoubleHands onEnable...");
+
         // Initialize config
         this.pluginConfig = new PluginConfig(this);
         this.pluginConfig.load();
+        getLogger().info("Config loaded. Blacklist size: " + pluginConfig.getBlacklist().size());
 
         // Initialize managers
         this.playerDataManager = new PlayerDataManager(this);
@@ -34,17 +38,20 @@ public class DoubleHandsPlugin extends PluginBase {
 
         // Load player data
         this.playerDataManager.loadAll();
+        getLogger().info("Player data loaded.");
 
         // Register commands
         getServer().getCommandMap().register(this.getName(), new DoubleHandsCommand(this));
         getServer().getCommandMap().register(this.getName(), new SwapCommand(this));
         getServer().getCommandMap().register(this.getName(), new ReloadCommand(this));
+        getLogger().info("Commands registered.");
 
         // Register event listeners
         getServer().getPluginManager().registerEvents(new OffhandSwapListener(this), this);
         getServer().getPluginManager().registerEvents(new PlayerQuitListener(this), this);
+        getLogger().info("Event listeners registered.");
 
-        getLogger().info("DoubleHands plugin enabled!");
+        getLogger().info("DoubleHands plugin enabled successfully!");
     }
 
     @Override
